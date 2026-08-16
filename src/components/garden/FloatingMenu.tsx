@@ -1,23 +1,47 @@
 import { useEffect, useRef, useState } from "react";
 
+export type FeatureId = "weather" | "growing" | "journal";
+
 type MenuItem = {
-  id: string;
-  emoji: string;
+  id: FeatureId;
+  icon: string;
   label: string;
-  anchor: string;
+  color: string;
+  border: string;
 };
 
 const ITEMS: MenuItem[] = [
-  { id: "weather", emoji: "🌦", label: "Two weeks of weather", anchor: "#weather-strip" },
-  { id: "growing", emoji: "🌸", label: "What's growing", anchor: "#whats-growing" },
-  { id: "journal", emoji: "📖", label: "Garden journal", anchor: "#garden-journal" },
+  {
+    id: "weather",
+    icon: "⛅",
+    label: "Two weeks of weather",
+    color: "oklch(0.88 0.08 220)",
+    border: "oklch(0.68 0.1 225)",
+  },
+  {
+    id: "growing",
+    icon: "🌺",
+    label: "What's growing",
+    color: "oklch(0.87 0.11 10)",
+    border: "oklch(0.65 0.16 12)",
+  },
+  {
+    id: "journal",
+    icon: "🌿",
+    label: "Garden journal",
+    color: "oklch(0.83 0.13 140)",
+    border: "oklch(0.62 0.14 148)",
+  },
 ];
 
-export function FloatingMenu() {
+type Props = {
+  onOpen: (id: FeatureId) => void;
+};
+
+export function FloatingMenu({ onOpen }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside
   useEffect(() => {
     if (!open) return;
     function handleClick(e: MouseEvent) {
@@ -25,97 +49,133 @@ export function FloatingMenu() {
         setOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    const t = setTimeout(() => document.addEventListener("mousedown", handleClick), 50);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("mousedown", handleClick);
+    };
   }, [open]);
 
-  function scrollTo(anchor: string) {
-    const el = document.querySelector(anchor);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function handleSelect(id: FeatureId) {
     setOpen(false);
+    onOpen(id);
   }
 
   return (
     <div
       ref={ref}
-      className="floating-menu-root"
       style={{
         position: "fixed",
-        right: 16,
-        top: "50%",
-        transform: "translateY(-50%)",
+        top: 20,
+        left: 20,
         zIndex: 50,
         display: "flex",
         flexDirection: "column",
-        alignItems: "flex-end",
+        alignItems: "flex-start",
         gap: 10,
       }}
     >
-      {/* Menu items — staggered pop-in */}
-      {ITEMS.map((item, i) => (
-        <button
-          key={item.id}
-          type="button"
-          onClick={() => scrollTo(item.anchor)}
-          aria-label={item.label}
-          className={`floating-menu-item floating-menu-item-${i} ${open ? "floating-menu-item-open" : "floating-menu-item-closed"}`}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            background: "var(--cream)",
-            border: "2.5px solid var(--border)",
-            borderRadius: 999,
-            padding: "7px 14px 7px 10px",
-            cursor: "pointer",
-            boxShadow: "var(--shadow-sticker)",
-            whiteSpace: "nowrap",
-            fontFamily: "var(--font-sans)",
-            fontWeight: 700,
-            fontSize: "0.78rem",
-            color: "var(--foreground)",
-            animationDelay: open ? `${i * 55}ms` : "0ms",
-            pointerEvents: open ? "auto" : "none",
-          }}
-        >
-          <span style={{ fontSize: "1.1rem" }}>{item.emoji}</span>
-          {item.label}
-        </button>
-      ))}
-
       {/* Trigger bubble */}
       <button
         type="button"
         id="floating-menu-trigger"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close menu" : "Open navigation menu"}
+        aria-label={open ? "Close menu" : "Open features menu"}
         aria-expanded={open}
-        className={`floating-menu-trigger ${open ? "floating-menu-trigger-open" : ""}`}
+        className="floating-trigger-btn"
         style={{
-          width: 52,
-          height: 52,
+          width: 54,
+          height: 54,
           borderRadius: "50%",
-          background: "var(--primary)",
+          background: open ? "var(--foreground)" : "var(--cream)",
           border: "2.5px solid var(--foreground)",
           boxShadow: "var(--shadow-sticker)",
           cursor: "pointer",
           display: "grid",
           placeItems: "center",
-          fontSize: "1.45rem",
-          transition: "transform 0.25s cubic-bezier(0.2,1.4,0.4,1)",
           flexShrink: 0,
+          transition: "background 0.22s ease, transform 0.25s cubic-bezier(0.2,1.4,0.4,1)",
         }}
       >
         <span
           style={{
             display: "inline-block",
-            transition: "transform 0.3s cubic-bezier(0.2,1.4,0.4,1)",
-            transform: open ? "rotate(45deg) scale(0.9)" : "rotate(0deg) scale(1)",
+            fontSize: open ? "1rem" : "1.5rem",
+            transition: "all 0.28s cubic-bezier(0.2,1.4,0.4,1)",
+            transform: open ? "rotate(45deg)" : "rotate(0deg)",
+            color: open ? "var(--cream)" : "inherit",
+            fontWeight: 700,
           }}
         >
-          {open ? "✕" : "🌿"}
+          {open ? "✕" : "🪴"}
         </span>
       </button>
+
+      {/* Menu items — drop down below */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+          pointerEvents: open ? "auto" : "none",
+        }}
+      >
+        {ITEMS.map((item, i) => (
+          <button
+            key={item.id}
+            type="button"
+            id={`menu-item-${item.id}`}
+            onClick={() => handleSelect(item.id)}
+            aria-label={item.label}
+            className={`floating-menu-item ${open ? "floating-menu-item-open" : "floating-menu-item-closed"}`}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              background: "var(--cream)",
+              border: `2.5px solid ${item.border}`,
+              borderRadius: 999,
+              padding: "8px 16px 8px 6px",
+              cursor: "pointer",
+              boxShadow: "var(--shadow-sticker)",
+              whiteSpace: "nowrap",
+              fontFamily: "var(--font-sans)",
+              fontWeight: 700,
+              fontSize: "0.8rem",
+              color: "var(--foreground)",
+              animationDelay: open ? `${i * 60}ms` : "0ms",
+              textAlign: "left",
+            }}
+          >
+            {/* Cute circular icon badge */}
+            <span
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: "50%",
+                background: item.color,
+                border: `2px solid ${item.border}`,
+                display: "grid",
+                placeItems: "center",
+                fontSize: "1rem",
+                flexShrink: 0,
+              }}
+            >
+              {item.icon}
+            </span>
+            {item.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

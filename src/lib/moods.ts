@@ -32,7 +32,7 @@ export const MOODS: Mood[] = [
     petal: "var(--bloom-calm)",
     petalDeep: "var(--bloom-calm-deep)",
     heart: "var(--bloom-calm-heart)",
-    note: "slow breath, soft edges",
+    note: "calm, gentle, dreamy",
     whisper: "A hushbell rang once, very quietly.",
   },
   {

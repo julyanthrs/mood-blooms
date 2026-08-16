@@ -237,48 +237,58 @@
 }
 
 /* ── Floating menu ─────────────────────────────────────────── */
-.floating-menu-trigger {
-  transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+.floating-trigger-btn {
+  transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1), background 0.22s ease;
 }
-.floating-menu-trigger:hover {
-  transform: scale(1.1) rotate(-6deg);
+.floating-trigger-btn:hover {
+  transform: scale(1.1) rotate(-8deg);
+  box-shadow: var(--shadow-lift) !important;
 }
-.floating-menu-trigger:active {
-  transform: scale(0.93);
-}
-.floating-menu-trigger-open:hover {
-  transform: scale(1.08) rotate(0deg);
+.floating-trigger-btn:active {
+  transform: scale(0.9);
 }
 
 /* Menu items: hidden by default, animate open */
 .floating-menu-item {
-  transform-origin: right center;
+  transform-origin: left center;
   transition:
     opacity 0.22s ease,
     transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .floating-menu-item-closed {
   opacity: 0;
-  transform: scale(0.6) translateX(20px);
+  transform: scale(0.55) translateX(-18px) translateY(-8px);
 }
 .floating-menu-item-open {
   opacity: 1;
-  transform: scale(1) translateX(0);
-  animation: menu-item-pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transform: scale(1) translateX(0) translateY(0);
+  animation: menu-item-pop 0.34s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 .floating-menu-item:hover {
-  transform: translateY(-2px) scale(1.04);
+  transform: translateY(-2px) scale(1.04) !important;
   box-shadow: var(--shadow-lift) !important;
 }
 
 @keyframes menu-item-pop {
   0% {
     opacity: 0;
-    transform: scale(0.5) translateX(30px);
+    transform: scale(0.5) translateX(-22px) translateY(-10px);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateX(0);
+    transform: scale(1) translateX(0) translateY(0);
+  }
+}
+
+/* ── Feature modal ─────────────────────────────────────────── */
+@keyframes modal-scale-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -296,7 +306,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .floating-menu-item,
-  .floating-menu-trigger,
+  .floating-trigger-btn,
   .seed-note-slide {
     animation: none;
     transition: none;
