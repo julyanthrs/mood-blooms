@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { GardenScene } from "@/components/garden/GardenScene";
 import { MoodPicker } from "@/components/garden/MoodPicker";
 import { Bloom } from "@/components/garden/Bloom";
+import { FloatingMenu } from "@/components/garden/FloatingMenu";
+import { SeedDrawer } from "@/components/garden/SeedDrawer";
 import { useGarden } from "@/hooks/useGarden";
 import {
   MOODS,
@@ -106,7 +108,7 @@ function MoodGarden() {
       </div>
 
       {/* weather strip */}
-      <section className="mt-8 px-4">
+      <section id="weather-strip" className="mt-8 px-4" style={{ scrollMarginTop: 20 }}>
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-2xl">Two weeks of weather</h2>
           <span className="label-tag text-muted-foreground">oldest → today</span>
@@ -134,7 +136,7 @@ function MoodGarden() {
       </section>
 
       {/* census */}
-      <section className="mt-8 px-4">
+      <section id="whats-growing" className="mt-8 px-4" style={{ scrollMarginTop: 20 }}>
         <h2 className="mb-2 text-2xl">What&rsquo;s growing</h2>
         <ul className="space-y-2">
           {census.map(({ mood, count }) => (
@@ -159,7 +161,7 @@ function MoodGarden() {
       </section>
 
       {entries.length > 0 && (
-        <section className="mt-8 px-4">
+        <section id="garden-journal" className="mt-8 px-4" style={{ scrollMarginTop: 20 }}>
           <h2 className="mb-2 text-2xl">Garden journal</h2>
           <ul className="space-y-2">
             {[...entries]
@@ -193,6 +195,10 @@ function MoodGarden() {
       <p className="mt-10 text-center font-display text-sm text-muted-foreground">
         one feeling a day, one flower at a time
       </p>
+
+      {/* Floating UI */}
+      <FloatingMenu />
+      <SeedDrawer onPlant={handlePlant} />
     </main>
   );
 }

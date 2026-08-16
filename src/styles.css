@@ -235,3 +235,70 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Floating menu ─────────────────────────────────────────── */
+.floating-menu-trigger {
+  transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.floating-menu-trigger:hover {
+  transform: scale(1.1) rotate(-6deg);
+}
+.floating-menu-trigger:active {
+  transform: scale(0.93);
+}
+.floating-menu-trigger-open:hover {
+  transform: scale(1.08) rotate(0deg);
+}
+
+/* Menu items: hidden by default, animate open */
+.floating-menu-item {
+  transform-origin: right center;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.floating-menu-item-closed {
+  opacity: 0;
+  transform: scale(0.6) translateX(20px);
+}
+.floating-menu-item-open {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  animation: menu-item-pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.floating-menu-item:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--shadow-lift) !important;
+}
+
+@keyframes menu-item-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+/* ── Seed note slide-in ────────────────────────────────────── */
+@keyframes seed-note-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu-item,
+  .floating-menu-trigger,
+  .seed-note-slide {
+    animation: none;
+    transition: none;
+  }
+}
