@@ -1,30 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { MOODS, type MoodId } from "@/lib/moods";
 
+// Import the generated seed packet images
+import sunbudImg from "@/assets/seeds/sunbud.jpg";
+import hushbellImg from "@/assets/seeds/hushbell.jpg";
+import tulipheartImg from "@/assets/seeds/tulipheart.jpg";
+import zingdaisyImg from "@/assets/seeds/zingdaisy.jpg";
+import dewdropirisImg from "@/assets/seeds/dewdropiris.jpg";
+import mosspuffImg from "@/assets/seeds/mosspuff.jpg";
+
+const SEED_IMAGES: Record<MoodId, string> = {
+  joy: sunbudImg,
+  calm: hushbellImg,
+  love: tulipheartImg,
+  spark: zingdaisyImg,
+  gloom: dewdropirisImg,
+  tired: mosspuffImg,
+};
+
 type Props = {
   onPlant: (mood: MoodId, note?: string) => void;
   /** Optional callback ref so parent can open the drawer imperatively */
   onRegisterOpen?: (openFn: () => void) => void;
-};
-
-// Seed particle emoji per mood
-const SEED_PARTICLES: Record<MoodId, string> = {
-  joy: "🌰🌰",
-  calm: "🫐🫧",
-  love: "🌸🌸",
-  spark: "✨⚡",
-  gloom: "💧💧",
-  tired: "🟢🟢",
-};
-
-// Flower illustration per mood (big emoji for the card centre)
-const FLOWER_ART: Record<MoodId, string> = {
-  joy: "🌻",
-  calm: "🫐",
-  love: "🌷",
-  spark: "🌼",
-  gloom: "🌧️",
-  tired: "🌿",
 };
 
 export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
@@ -47,7 +44,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
     }
   }, [open]);
 
-  // Close on outside click
+  // Close on outside click (clicking the backdrop)
   useEffect(() => {
     if (!open) return;
     function handleClick(e: MouseEvent) {
@@ -105,7 +102,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
         🌱
       </button>
 
-      {/* Full-screen overlay */}
+      {/* Full-screen glassmorphism overlay */}
       <div
         ref={overlayRef}
         aria-hidden={!open}
@@ -116,38 +113,48 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "16px",
-          background: "oklch(0.15 0.04 140 / 0.45)",
-          backdropFilter: open ? "blur(12px)" : "blur(0px)",
-          WebkitBackdropFilter: open ? "blur(12px)" : "blur(0px)",
+          padding: "20px 16px",
+          background: "oklch(0.12 0.04 140 / 0.5)",
+          backdropFilter: open ? "blur(14px) saturate(1.4)" : "blur(0px)",
+          WebkitBackdropFilter: open ? "blur(14px) saturate(1.4)" : "blur(0px)",
           opacity: open ? 1 : 0,
           pointerEvents: open ? "auto" : "none",
-          transition: "opacity 0.32s ease, backdrop-filter 0.32s ease",
+          transition: "opacity 0.3s ease, backdrop-filter 0.3s ease",
         }}
       >
-        {/* Popup card */}
+        {/* Popup panel */}
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Choose a seed to plant"
           style={{
-            background: "oklch(0.99 0.01 100 / 0.82)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
+            background: "oklch(0.99 0.015 90 / 0.88)",
+            backdropFilter: "blur(30px)",
+            WebkitBackdropFilter: "blur(30px)",
             borderRadius: "2rem",
-            border: "2px solid oklch(1 0 0 / 0.6)",
-            boxShadow: "0 32px 80px -16px oklch(0.2 0.06 140 / 0.45), 0 0 0 1px oklch(1 0 0 / 0.3) inset",
-            padding: "24px 20px 28px",
+            border: "2px solid oklch(1 0 0 / 0.7)",
+            boxShadow:
+              "0 40px 80px -20px oklch(0.2 0.06 140 / 0.5), 0 0 0 1px oklch(1 0 0 / 0.4) inset",
+            padding: "22px 18px 24px",
             width: "100%",
-            maxWidth: 460,
-            maxHeight: "90dvh",
+            maxWidth: 480,
+            maxHeight: "92dvh",
             overflowY: "auto",
-            transform: open ? "scale(1) translateY(0)" : "scale(0.92) translateY(24px)",
-            transition: "transform 0.38s cubic-bezier(0.2,1.2,0.4,1)",
+            transform: open
+              ? "scale(1) translateY(0)"
+              : "scale(0.9) translateY(28px)",
+            transition: "transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
           }}
         >
           {/* Header */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 18,
+            }}
+          >
             <div>
               <p
                 style={{
@@ -155,9 +162,9 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.14em",
-                  fontSize: "0.6rem",
+                  fontSize: "0.58rem",
                   color: "var(--muted-foreground)",
-                  marginBottom: 2,
+                  marginBottom: 3,
                 }}
               >
                 seed pouch
@@ -165,7 +172,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
               <h2
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: "1.6rem",
+                  fontSize: "1.55rem",
                   margin: 0,
                   lineHeight: 1.1,
                   color: "var(--foreground)",
@@ -183,7 +190,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
                 height: 34,
                 borderRadius: "50%",
                 border: "2px solid var(--border)",
-                background: "oklch(0.98 0.01 100 / 0.6)",
+                background: "oklch(0.97 0.01 100 / 0.7)",
                 cursor: "pointer",
                 display: "grid",
                 placeItems: "center",
@@ -197,17 +204,17 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
             </button>
           </div>
 
-          {/* Seed packet grid */}
+          {/* Seed packet grid — 3 columns */}
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr 1fr",
-              gap: 12,
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: 14,
             }}
           >
             {MOODS.map((m, i) => {
               const isOn = selected === m.id;
-              const altRot = i % 2 === 0 ? -1.5 : 1.5;
+              const baseRotate = i % 2 === 0 ? -2 : 2;
               return (
                 <button
                   key={m.id}
@@ -215,123 +222,56 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
                   id={`seed-option-${m.id}`}
                   onClick={() => setSelected(isOn ? null : m.id)}
                   aria-pressed={isOn}
-                  className="wiggle-hover"
                   style={{
-                    position: "relative",
-                    display: "flex",
-                    flexDirection: "column",
-                    borderRadius: "1rem",
-                    border: `2.5px solid ${isOn ? m.petalDeep : "oklch(0.85 0.03 100)"}`,
-                    boxShadow: isOn
-                      ? `0 0 0 3px ${m.petal}, 0 8px 24px -8px ${m.petalDeep}55`
-                      : "0 4px 16px -6px oklch(0.4 0.04 140 / 0.22)",
-                    overflow: "hidden",
+                    padding: 0,
+                    border: isOn ? `3px solid ${m.petalDeep}` : "3px solid transparent",
+                    background: "#fff",
                     cursor: "pointer",
-                    transform: isOn ? "rotate(0deg) scale(1.06) translateY(-3px)" : `rotate(${altRot}deg)`,
-                    transition: "all 0.22s cubic-bezier(0.2,1.4,0.4,1)",
-                    background: isOn ? "oklch(0.99 0.02 100 / 0.95)" : "oklch(0.99 0.01 100 / 0.75)",
+                    transform: isOn
+                      ? "rotate(0deg) scale(1.1) translateY(-6px)"
+                      : `rotate(${baseRotate}deg) scale(1)`,
+                    transition: "transform 0.28s cubic-bezier(0.2,1.4,0.4,1), box-shadow 0.2s ease, border 0.2s ease",
+                    boxShadow: isOn
+                      ? `0 8px 24px -4px ${m.petalDeep}66, 0 0 0 4px ${m.petal}55`
+                      : "0 3px 10px rgba(0,0,0,0.13)",
+                    outline: "none",
+                    borderRadius: "0.9rem",
+                    overflow: "hidden",
                   }}
                 >
-                  {/* Coloured packet top band */}
-                  <div
+                  <img
+                    src={SEED_IMAGES[m.id]}
+                    alt={m.flower}
+                    draggable={false}
                     style={{
-                      background: m.petal,
-                      padding: "10px 8px 6px",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: 2,
-                      borderBottom: `2px solid ${m.petalDeep}`,
-                      position: "relative",
+                      width: "100%",
+                      height: "auto",
+                      display: "block",
                     }}
-                  >
-                    {/* Hang hole */}
-                    <div
-                      style={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: "50%",
-                        border: `2px solid ${m.petalDeep}`,
-                        background: "oklch(1 0 0 / 0.5)",
-                        marginBottom: 4,
-                      }}
-                    />
-                    {/* Flower art */}
-                    <span style={{ fontSize: "2rem", lineHeight: 1 }}>
-                      {FLOWER_ART[m.id]}
-                    </span>
-                    {/* Seed particles */}
-                    <span style={{ fontSize: "0.7rem", opacity: 0.75 }}>
-                      {SEED_PARTICLES[m.id]}
-                    </span>
-                  </div>
-
-                  {/* Packet body */}
-                  <div
-                    style={{
-                      padding: "6px 8px 4px",
-                      flexGrow: 1,
-                      background: "oklch(0.98 0.02 80 / 0.85)",
-                    }}
-                  >
-                    <p
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: "0.58rem",
-                        color: "var(--muted-foreground)",
-                        lineHeight: 1.3,
-                        textAlign: "center",
-                        margin: 0,
-                      }}
-                    >
-                      {m.note}
-                    </p>
-                  </div>
-
-                  {/* Flower name strip at bottom */}
-                  <div
-                    style={{
-                      background: m.petal,
-                      borderTop: `2px solid ${m.petalDeep}`,
-                      padding: "4px 6px",
-                      textAlign: "center",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontWeight: 800,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.1em",
-                        fontSize: "0.52rem",
-                        color: m.petalDeep,
-                      }}
-                    >
-                      {m.flower}
-                    </span>
-                  </div>
+                  />
                 </button>
               );
             })}
           </div>
 
-          {/* Note + plant button — slides in when a seed is selected */}
+          {/* Note + plant button — slides in when seed is selected */}
           <div
             style={{
               overflow: "hidden",
-              maxHeight: active ? 200 : 0,
+              maxHeight: active ? 220 : 0,
               opacity: active ? 1 : 0,
-              transition: "max-height 0.35s cubic-bezier(0.2,1.2,0.4,1), opacity 0.25s ease",
+              transition:
+                "max-height 0.38s cubic-bezier(0.2,1.2,0.4,1), opacity 0.28s ease",
             }}
           >
             <div
               style={{
-                marginTop: 16,
-                borderRadius: "1.15rem",
+                marginTop: 18,
+                borderRadius: "1.25rem",
                 border: "2px solid oklch(0.88 0.04 100)",
-                background: "oklch(0.99 0.01 100 / 0.7)",
+                background: "oklch(0.99 0.01 100 / 0.75)",
                 padding: 14,
-                boxShadow: "0 4px 20px -8px oklch(0.4 0.06 140 / 0.15)",
+                boxShadow: "0 4px 20px -8px oklch(0.4 0.06 140 / 0.12)",
               }}
             >
               <label
@@ -359,7 +299,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
                   width: "100%",
                   borderRadius: "0.75rem",
                   border: "2px solid var(--input)",
-                  background: "oklch(1 0 0 / 0.6)",
+                  background: "oklch(1 0 0 / 0.65)",
                   padding: "8px 12px",
                   fontSize: "0.9rem",
                   outline: "none",
@@ -380,7 +320,7 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
                   border: "2.5px solid var(--foreground)",
                   background: active ? active.petal : "var(--primary)",
                   color: "var(--foreground)",
-                  padding: "11px 16px",
+                  padding: "12px 16px",
                   fontFamily: "var(--font-display)",
                   fontSize: "1.1rem",
                   cursor: "pointer",
