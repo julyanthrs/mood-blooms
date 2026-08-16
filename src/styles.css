@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Mood Garden design system — "sunlit paper meadow".
+ * Chunky bubbly display type (Chewy), rounded body type (Baloo 2),
+ * warm paper background, moss ink, candy blooms.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 28px);
+  --font-display: "Chewy", "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-soil: var(--soil);
+  --color-soil-deep: var(--soil-deep);
+  --color-sky: var(--sky);
+  --color-sky-low: var(--sky-low);
+  --color-meadow: var(--meadow);
+  --color-meadow-deep: var(--meadow-deep);
+  --color-sun: var(--sun);
+  --color-stem: var(--stem);
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --paper: oklch(0.972 0.024 92);
+  --cream: oklch(0.99 0.014 95);
+  --background: var(--paper);
+  --foreground: oklch(0.33 0.055 145);
+
+  --card: var(--cream);
+  --card-foreground: var(--foreground);
+  --popover: var(--cream);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.55 0.13 152);
+  --primary-foreground: oklch(0.985 0.015 95);
+  --secondary: oklch(0.93 0.05 96);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.028 100);
+  --muted-foreground: oklch(0.52 0.04 140);
+  --accent: oklch(0.86 0.09 25);
+  --accent-foreground: oklch(0.3 0.07 30);
+  --destructive: oklch(0.6 0.19 24);
+  --destructive-foreground: oklch(0.985 0.01 95);
+  --border: oklch(0.86 0.045 120);
+  --input: oklch(0.9 0.04 110);
+  --ring: oklch(0.66 0.12 150);
+
+  /* garden scene */
+  --sky: oklch(0.93 0.055 210);
+  --sky-low: oklch(0.965 0.045 95);
+  --meadow: oklch(0.83 0.13 140);
+  --meadow-deep: oklch(0.7 0.14 148);
+  --soil: oklch(0.62 0.075 62);
+  --soil-deep: oklch(0.5 0.07 55);
+  --sun: oklch(0.9 0.15 92);
+  --stem: oklch(0.58 0.13 150);
+  --leaf: oklch(0.72 0.15 145);
+  --leaf-deep: oklch(0.62 0.14 152);
+
+  /* blooms */
+  --bloom-joy: oklch(0.88 0.16 92);
+  --bloom-joy-deep: oklch(0.72 0.17 76);
+  --bloom-joy-heart: oklch(0.55 0.13 62);
+  --bloom-calm: oklch(0.85 0.08 285);
+  --bloom-calm-deep: oklch(0.68 0.11 288);
+  --bloom-calm-heart: oklch(0.94 0.05 250);
+  --bloom-love: oklch(0.82 0.11 8);
+  --bloom-love-deep: oklch(0.65 0.16 12);
+  --bloom-love-heart: oklch(0.95 0.03 20);
+  --bloom-spark: oklch(0.9 0.13 60);
+  --bloom-spark-deep: oklch(0.74 0.17 45);
+  --bloom-spark-heart: oklch(0.95 0.09 100);
+  --bloom-gloom: oklch(0.78 0.08 250);
+  --bloom-gloom-deep: oklch(0.6 0.11 258);
+  --bloom-gloom-heart: oklch(0.93 0.05 220);
+  --bloom-tired: oklch(0.84 0.05 160);
+  --bloom-tired-deep: oklch(0.68 0.06 165);
+  --bloom-tired-heart: oklch(0.42 0.05 160);
+
+  --shadow-sticker: 0 3px 0 0 var(--border), 0 10px 22px -14px oklch(0.4 0.06 140 / 0.5);
+  --shadow-lift: 0 18px 40px -26px oklch(0.4 0.08 140 / 0.7);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    background-image:
+      radial-gradient(oklch(0.72 0.06 130 / 0.14) 1px, transparent 1.4px),
+      radial-gradient(oklch(0.8 0.08 60 / 0.12) 1px, transparent 1.4px);
+    background-size:
+      22px 22px,
+      34px 34px;
+    background-position:
+      0 0,
+      11px 9px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+}
+
+@utility ink-outline {
+  border: 2.5px solid var(--color-border);
+  box-shadow: var(--shadow-sticker);
+}
+
+@utility label-tag {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+}
+
+.bloom-sway {
+  transform-origin: 50% 95%;
+  animation: bloom-sway-kf 4s ease-in-out infinite alternate;
+}
+@keyframes bloom-sway-kf {
+  from {
+    transform: rotate(calc(var(--tilt) - 3deg));
+  }
+  to {
+    transform: rotate(calc(var(--tilt) + 3deg));
+  }
+}
+
+.bloom-pop {
+  animation: bloom-pop-kf 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes bloom-pop-kf {
+  0% {
+    transform: scale(0.1) translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.cloud-drift {
+  animation: cloud-drift-kf 34s linear infinite;
+}
+@keyframes cloud-drift-kf {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(114%);
+  }
+}
+
+.sun-spin {
+  animation: sun-spin-kf 46s linear infinite;
+  transform-origin: center;
+}
+@keyframes sun-spin-kf {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wiggle-hover {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1),
+    box-shadow 0.22s ease;
+}
+.wiggle-hover:hover,
+.wiggle-hover:focus-visible {
+  transform: translateY(-4px) rotate(-1.6deg) scale(1.03);
+}
+.wiggle-hover:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-sway,
+  .cloud-drift,
+  .sun-spin,
+  .bloom-pop {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
