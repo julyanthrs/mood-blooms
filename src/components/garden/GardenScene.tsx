@@ -14,7 +14,7 @@ export function GardenScene({ entries, freshDate }: Props) {
   }, [blooms.length]);
 
   return (
-    <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2.25rem] ink-outline bg-sky">
+    <div className="relative overflow-hidden rounded-t-[180px] sm:rounded-t-[240px] rounded-b-[2.5rem] border-[3.5px] border-[#5A5244] bg-sky shadow-md flex flex-col justify-between min-h-[480px] lg:min-h-[590px]">
       {/* sky */}
       <div className="pointer-events-none absolute inset-0">
         <div
@@ -47,13 +47,12 @@ export function GardenScene({ entries, freshDate }: Props) {
       </svg>
 
       {/* bed */}
-      <div className="relative flex min-h-[320px] flex-col justify-end px-4 pt-24">
+      <div className="relative flex flex-1 flex-col justify-end px-4 pt-20 pb-4">
         {blooms.length === 0 ? (
-          <div className="relative z-10 mx-auto flex max-w-[15rem] flex-col items-center gap-2 pb-6 text-center">
-            <Sprout />
-            <p className="font-display text-xl leading-tight">Your patch is bare</p>
-            <p className="text-sm leading-snug text-muted-foreground">
-              Plant today&rsquo;s feeling below and something will come up.
+          <div className="relative z-10 mx-auto my-auto flex max-w-[17rem] flex-col items-center gap-2 pb-6 text-center">
+            <p className="font-display text-3xl sm:text-4xl leading-tight text-[#2B3E25]">Your patch is bare</p>
+            <p className="text-sm sm:text-base leading-snug text-[#4A5E44] font-medium">
+              Plant a feeling to start growing your garden.
             </p>
           </div>
         ) : (
@@ -84,9 +83,9 @@ export function GardenScene({ entries, freshDate }: Props) {
           <path d="M0 18 C 70 6, 140 26, 200 18 C 270 8, 330 24, 390 14 L390 96 L0 96 Z" fill="var(--soil)" />
           <path d="M0 44 C 80 32, 150 52, 230 44 C 300 38, 350 52, 390 44 L390 96 L0 96 Z" fill="var(--soil-deep)" />
         </svg>
-        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-6 opacity-60">
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-6 opacity-80">
           {["🪱", "🍄", "🪨"].map((s) => (
-            <span key={s} className="text-lg">
+            <span key={s} className="text-xl">
               {s}
             </span>
           ))}
