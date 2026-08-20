@@ -29,7 +29,9 @@ export function MoodPicker({ onPlant }: Props) {
                 isOn ? "bg-cream" : "bg-card/70"
               }`}
               style={{
-                transform: isOn ? "rotate(0deg) translateY(-4px)" : `rotate(${i % 2 ? 1.2 : -1.2}deg)`,
+                transform: isOn
+                  ? "rotate(0deg) translateY(-4px)"
+                  : `rotate(${i % 2 ? 1.2 : -1.2}deg)`,
                 borderColor: isOn ? m.petalDeep : undefined,
               }}
               aria-pressed={isOn}
@@ -40,7 +42,9 @@ export function MoodPicker({ onPlant }: Props) {
               />
               <span className="absolute right-2 top-0.5 text-base">{m.emoji}</span>
               <span className="block font-display text-xl leading-none">{m.label}</span>
-              <span className="mt-1 block text-xs leading-tight text-muted-foreground">{m.note}</span>
+              <span className="mt-1 block text-xs leading-tight text-muted-foreground">
+                {m.note}
+              </span>
               <span className="label-tag mt-2 block" style={{ color: m.petalDeep }}>
                 {m.flower}
               </span>

@@ -238,7 +238,9 @@
 
 /* ── Floating menu ─────────────────────────────────────────── */
 .floating-trigger-btn {
-  transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1), background 0.22s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1),
+    background 0.22s ease;
 }
 .floating-trigger-btn:hover {
   transform: scale(1.1) rotate(-8deg);

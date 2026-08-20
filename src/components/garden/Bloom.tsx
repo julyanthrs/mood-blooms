@@ -31,14 +31,8 @@ export function Bloom({ entry, index, size = 84 }: Props) {
           strokeLinecap="round"
           fill="none"
         />
-        <path
-          d={`M50 112 C 30 108, 22 96, 20 86 C 34 86, 46 96, 50 108 Z`}
-          fill="var(--leaf)"
-        />
-        <path
-          d={`M50 96 C 70 92, 78 80, 80 70 C 66 70, 54 80, 50 92 Z`}
-          fill="var(--leaf-deep)"
-        />
+        <path d={`M50 112 C 30 108, 22 96, 20 86 C 34 86, 46 96, 50 108 Z`} fill="var(--leaf)" />
+        <path d={`M50 96 C 70 92, 78 80, 80 70 C 66 70, 54 80, 50 92 Z`} fill="var(--leaf-deep)" />
 
         <g transform="translate(50 52)">
           {mood.id === "love" ? (
@@ -49,14 +43,31 @@ export function Bloom({ entry, index, size = 84 }: Props) {
                 stroke={mood.petalDeep}
                 strokeWidth="3"
               />
-              <path d="M-9 -6 q 9 8 18 0" stroke={mood.heart} strokeWidth="3" fill="none" strokeLinecap="round" />
+              <path
+                d="M-9 -6 q 9 8 18 0"
+                stroke={mood.heart}
+                strokeWidth="3"
+                fill="none"
+                strokeLinecap="round"
+              />
             </>
           ) : mood.id === "tired" ? (
             <>
               <circle r="20" fill={mood.petal} stroke={mood.petalDeep} strokeWidth="3" />
               <circle r="12" cx="-6" cy="-6" fill={mood.petalDeep} opacity="0.45" />
-              <path d="M-8 4 q 8 7 16 0" stroke={mood.heart} strokeWidth="3" fill="none" strokeLinecap="round" />
-              <path d="M-9 -4 h 6 M 4 -4 h 6" stroke={mood.heart} strokeWidth="3" strokeLinecap="round" />
+              <path
+                d="M-8 4 q 8 7 16 0"
+                stroke={mood.heart}
+                strokeWidth="3"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-9 -4 h 6 M 4 -4 h 6"
+                stroke={mood.heart}
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
             </>
           ) : (
             <>
@@ -89,7 +100,12 @@ export function Bloom({ entry, index, size = 84 }: Props) {
 export function Sprout() {
   return (
     <svg viewBox="0 0 60 60" className="h-10 w-10">
-      <path d="M30 56 C 30 40 30 34 30 28" stroke="var(--stem)" strokeWidth="5" strokeLinecap="round" />
+      <path
+        d="M30 56 C 30 40 30 34 30 28"
+        stroke="var(--stem)"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
       <path d="M30 34 C 16 32 10 22 10 14 C 22 16 29 24 30 32 Z" fill="var(--leaf)" />
       <path d="M30 40 C 44 38 50 28 50 20 C 38 22 31 30 30 38 Z" fill="var(--leaf-deep)" />
     </svg>

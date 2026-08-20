@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { MOODS, type MoodId } from "@/lib/moods";
 
 // Map mood IDs to cropped photo pair assets
-const SEED_IMAGES: Record<MoodId, { pair: string; packet: string; seeds: string; title: string; color: string }> = {
+const SEED_IMAGES: Record<
+  MoodId,
+  { pair: string; packet: string; seeds: string; title: string; color: string }
+> = {
   joy: {
     pair: "/seeds/joy_pair_trans.png",
     packet: "/seeds/joy_packet_trans.png",
@@ -360,4 +363,3 @@ export function SeedDrawer({ onPlant, onRegisterOpen }: Props) {
     </>
   );
 }
-

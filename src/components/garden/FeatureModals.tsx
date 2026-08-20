@@ -1,12 +1,5 @@
 import { useEffect, useRef } from "react";
-import {
-  MOODS,
-  dayKeyOffset,
-  moodById,
-  prettyDate,
-  type Entry,
-  type MoodId,
-} from "@/lib/moods";
+import { MOODS, dayKeyOffset, moodById, prettyDate, type Entry, type MoodId } from "@/lib/moods";
 import type { FeatureId } from "./FloatingMenu";
 
 type Props = {
@@ -16,10 +9,28 @@ type Props = {
   onClear: () => void;
 };
 
-const FEATURE_META: Record<FeatureId, { icon: string; title: string; color: string; border: string }> = {
-  weather: { icon: "⛅", title: "Two weeks of weather", color: "oklch(0.88 0.08 220)", border: "oklch(0.68 0.1 225)" },
-  growing: { icon: "🌺", title: "What's growing", color: "oklch(0.87 0.11 10)", border: "oklch(0.65 0.16 12)" },
-  journal: { icon: "🌿", title: "Garden journal", color: "oklch(0.83 0.13 140)", border: "oklch(0.62 0.14 148)" },
+const FEATURE_META: Record<
+  FeatureId,
+  { icon: string; title: string; color: string; border: string }
+> = {
+  weather: {
+    icon: "⛅",
+    title: "Two weeks of weather",
+    color: "oklch(0.88 0.08 220)",
+    border: "oklch(0.68 0.1 225)",
+  },
+  growing: {
+    icon: "🌺",
+    title: "What's growing",
+    color: "oklch(0.87 0.11 10)",
+    border: "oklch(0.65 0.16 12)",
+  },
+  journal: {
+    icon: "🌿",
+    title: "Garden journal",
+    color: "oklch(0.83 0.13 140)",
+    border: "oklch(0.62 0.14 148)",
+  },
 };
 
 export function FeatureModals({ activeFeature, entries, onClose, onClear }: Props) {
@@ -427,7 +438,16 @@ function JournalPanel({ entries, onClear }: { entries: Entry[]; onClear: () => v
           Your journal is empty 📔
         </p>
       ) : (
-        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+        <ul
+          style={{
+            listStyle: "none",
+            padding: 0,
+            margin: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 6,
+          }}
+        >
           {sorted.map((e) => {
             const m = moodById(e.mood);
             return (
